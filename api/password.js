@@ -1,5 +1,5 @@
 import { verifySession, verifyPassword, hashPassword, readCookie, signSession,
-         cookieHeader, SESSION_COOKIE, SESSION_MAX_AGE } from '../lib/auth.js';
+         cookieHeader, SESSION_COOKIE, SESSION_MAX_AGE, SESSION_MAX_AGE_LONG } from '../lib/auth.js';
 import { findUser, sessionPayload, MIN_OWN_PASSWORD } from '../lib/users.js';
 import { loadStore, saveStore, canWrite } from '../lib/store.js';
 
@@ -37,7 +37,9 @@ export default async function handler(req, res) {
   await saveStore({ ...store, users });
 
   // 변경 즉시 새 세션을 발급해 mc 플래그를 푼다
-  const token = await signSession(sessionPayload(user, SESSION_MAX_AGE), process.env.SESSION_SECRET);
-  res.setHeader('Set-Cookie', cookieHeader(token));
+  // 남은 시간이 12시간보다 길면 '로그인 유지'로 들어온 것 — 그 선택을 이어 간다
+  const maxAge = s.exp - Date.now() > SESSION_MAX_AGE * 1000 ? SESSION_MAX_AGE_LONG : SESSION_MAX_AGE;
+  const token = await signSession(sessionPayload(user, maxAge), process.env.SESSION_SECRET);
+  res.setHeader('Set-Cookie', cookieHeader(token, maxAge));
   return res.status(200).json({ ok: true });
 }
