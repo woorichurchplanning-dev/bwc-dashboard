@@ -54,9 +54,12 @@ if (!canWrite()) { console.error('저장소에 접근할 수 없습니다.'); pr
 const { data: store } = await loadStore({ fresh: true });
 const users = store.users || [];
 const set = [], kept = [], missing = [];
+/* 이름이 같은 계정이 둘 이상이면 누구 메일인지 알 수 없으므로 넣지 않는다 */
+const named = new Map();
+for (const u of users) named.set(bare(u.name), (named.get(bare(u.name)) || 0) + 1);
 for (const u of users) {
   if (u.email) { kept.push(u.name); continue; }
-  const mail = book.get(bare(u.name)) || book.get(bare(u.id));
+  const mail = named.get(bare(u.name)) > 1 ? '' : book.get(bare(u.name)) || book.get(bare(u.id));
   if (mail && EMAIL_RE.test(mail)) { u.email = mail; set.push(u.name); } else missing.push(u.name);
 }
 console.log(`계정 ${users.length} · 넣을 사람 ${set.length} · 이미 있음 ${kept.length} · 못 찾음 ${missing.length}`);
