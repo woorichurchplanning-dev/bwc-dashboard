@@ -292,6 +292,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
           <datalist id="dept-list"></datalist></div>
         <div><label for="f-role">역할</label>
           <select id="f-role"><option value="staff">담당 (staff)</option><option value="admin">관리자 (admin)</option></select></div>
+        <div><label for="f-email">메일 (비밀번호 찾기용)</label><input type="email" id="f-email" autocomplete="off" placeholder="name@gmail.com"></div>
         <div><label for="f-pw">초기 비밀번호</label><input type="password" id="f-pw" autocomplete="new-password" placeholder="전화번호 뒷자리 등 4자 이상"></div>
       </div>
 
@@ -493,6 +494,7 @@ function edit(id) {
   $('f-id').value = u.id; $('f-id').disabled = true;
   $('f-name').value = u.name;
   $('f-dept').value = u.dept || '';
+  $('f-email').value = u.email || '';
   $('f-role').value = u.role;
   $('f-pw').value = '';
   document.querySelectorAll('#f-tabs input').forEach(c => {
@@ -533,6 +535,7 @@ $('form').addEventListener('submit', async (e) => {
     id: $('f-id').value.trim().toLowerCase(),
     name: $('f-name').value.trim(),
     dept: $('f-dept').value.trim(),
+    email: $('f-email').value.trim(),
     role,
     tabs: role === 'admin' ? '*' : [...document.querySelectorAll('#f-tabs input:checked')].map(c => c.value),
     schoolDepts: role === 'admin' ? [] : [...document.querySelectorAll('#f-school input:checked')].map(c => c.value),

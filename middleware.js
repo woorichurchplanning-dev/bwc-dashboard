@@ -15,7 +15,7 @@ const BOT_UA = /(GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-Web|anthropi
 
 /* 로그인 없이 열어 두는 곳 */
 const PUBLIC_PATHS = new Set([
-  '/login.html', '/setup.html', '/password.html', '/robots.txt',
+  '/login.html', '/setup.html', '/password.html', '/reset.html', '/robots.txt',
   '/manifest.json', '/sw.js', '/favicon.ico',
   '/api/login', '/api/logout', '/api/bootstrap', '/api/password', '/api/ingest',
 ]);
